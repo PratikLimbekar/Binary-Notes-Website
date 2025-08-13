@@ -1,0 +1,57 @@
+
+.convo {
+    min-width: inherit;
+    min-height: inherit;
+    background-color: #050505;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    max-height: inherit;
+    gap: 40px;
+    padding: 20px;
+}
+
+.oneconvo {
+    background-color: #101010;
+    padding: 20px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-family: sans-serif;
+}
+
+.userinput {
+    width: 60vw;
+    /* background-color: green; */
+    text-align: end;
+    text-overflow: clip;
+    background-color: #151515;
+    padding: 10px;
+}
+
+.botoutput {
+    width: 60vw;
+    /* background-color: green; */
+    text-align: start;
+    text-overflow: clip;
+    /* background-color: #151515; */
+    padding: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: black;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #050505;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #101010;
+}

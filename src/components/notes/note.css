@@ -1,0 +1,32 @@
+.note {
+    display: flex;
+    flex-direction: column;
+    min-width: 20vw;
+    max-width: 40vw;
+    /* background-color: #202020; */
+    padding: 20px;
+    min-height: 20vw;
+    border: 2px solid white;
+    border-radius: 10px;
+    font-family: sans-serif;
+    max-height: 300px;
+    overflow: hidden;
+    text-overflow: clip;
+    gap: 5px;
+}
+
+.note:hover {
+    background-color: #181818;
+    cursor: pointer;
+    transition: 0.25s;
+    scale: 1.1;
+}
+
+.note-text {
+    max-height: 200px;
+    overflow: hidden;
+}
+
+.updateddate {
+    color: rgba(230, 230, 230, 0.4);
+}

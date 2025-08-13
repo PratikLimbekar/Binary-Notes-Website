@@ -1,0 +1,21 @@
+.notes-page {
+    color: white;
+}
+
+.welcome-text {
+    text-align: center;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: xx-large;
+    padding: 15px;
+}
+
+.old-notes {
+    /* background-color: blue; */
+    margin: 20px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 40% 40%;
+    justify-content: center;
+    gap: 20px;
+}

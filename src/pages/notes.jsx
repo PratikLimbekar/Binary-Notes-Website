@@ -5,12 +5,13 @@ import Note from '../components/notes/note';
 import Footer from '../components/universal/footer';
 import { useEffect, useState } from 'react';
 import NoteEditor from '../components/notes/noteeditor';
-
-import mongoose from 'mongoose';
+import useViewNote from '../../store/store';
 
 export function Notes() {
-    const [viewnote, setViewNote] = useState(null);
     const [Data, setData] = useState([]);
+
+    const viewnote = useViewNote((state) => state.viewnote);
+    const setViewNote = useViewNote((state) => state.setViewNote)
 
     useEffect(() => {
         console.log('starting')
@@ -48,26 +49,44 @@ export function Notes() {
     }, [Data]);
 
     let notes;
-
-    notes = Data.toReversed().map(item =>
-                <Note id = {item.id} text={item.note} updateddate={item.updatedAt}></Note>);
-
-
-    return (
-        <>
-            <Navbar></Navbar>
-            <div className='notes-page'>
-                <h1 className='welcome-text'> Welcome to Binary Notes </h1>
-                <NewNote></NewNote>
-                <br></br>
-                <div className='old-notes'>
-                    {notes}
+    if (viewnote) {
+        const note = Data.find(item => item.id === viewnote);
+        
+        return (
+            <>
+                <Navbar></Navbar>
+                <div className='editor'>
+                    {note ? <NoteEditor text={note.note}></NoteEditor>:
+                    <p>Note not found</p>}
                 </div>
-            </div>
-            <br></br>
-            <Footer></Footer>
-        </>
-    );
+                <Footer></Footer>
+            </>
+        );
+    }
+    else {
+        notes = Data.toReversed().map(item =>
+            <Note key={item.id} id={item.id} text={item.note} 
+            updateddate={item.updatedAt}
+            onOpen={() => setViewNote(item.id)}></Note>);
+
+
+        return (
+            <>
+                <Navbar></Navbar>
+                <div className='notes-page'>
+                    <h1 className='welcome-text'> Welcome to Binary Notes </h1>
+                    <NewNote></NewNote>
+                    <br></br>
+                    <div className='old-notes'>
+                        {notes}
+                    </div>
+                </div>
+                <br></br>
+                <Footer></Footer>
+            </>
+        );
+    }
+    
 }
 
 export default Notes;

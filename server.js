@@ -63,6 +63,7 @@ app.use(cors({
 const REACT_APP_MONGODB_API = process.env.REACT_APP_MONGODB_API;
 
 import Note from './models/notes.model.js';
+import ChatLog from './models/chatlogs.model.js';
 
 mongoose.connect(REACT_APP_MONGODB_API).then(() => {
     console.log('Database connected!');
@@ -77,6 +78,7 @@ app.get('/', (req, res) => {
     res.send("Workign");
 })
 
+//creating a new note
 app.post('/newnote', async (req, res) => {
     try {
         const note = new Note(req.body);
@@ -88,13 +90,15 @@ app.post('/newnote', async (req, res) => {
     }
 });
 
+
 app.get('/newnote', async (req, res) => {
     res.send("Newnote server");
 })
 
+//getting all notes
 app.get('/notes', async (req, res) => {
     try {
-        const notes = await Note.find({}).sort({_updatedAt: -1});
+        const notes = await Note.find({}).sort({ _updatedAt: -1 });
 
         return res.status(200).json({
             success: true,
@@ -105,4 +109,50 @@ app.get('/notes', async (req, res) => {
         res.status(500).send({ message: e.message });
     }
 })
+
+//sending chat logs to database
+app.post('/chat/store', async (req, res) => {
+    try {
+        const chat = new ChatLog(req.body);
+        let result = await ChatLog.create(req.body);
+        res.status(200).json(result);
+    } catch (e) {
+        res.status(500).send({ message: e.message });
+    }
+});
+
+//getting AI output from the AI server
+app.post('/send-ai-input', async (req, res) => {
+    try {
+        const { input } = req.body;
+        console.log(input);
+        const airesponse = await fetch('http://127.0.0.1:8000/ai-response',
+            {
+                method: "post",
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ input })
+            }
+        );
+        const result = await airesponse.json();
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(500).send({ message: error.message });
+    }
+});
+
+//getting all chat logs from database
+app.get('/chat/store', async (req, res) => {
+    try {
+        const chatlogs = await ChatLog.find({}).sort({ _updatedAt: -1 });
+        return res.status(200).json({
+            success: true,
+            data: chatlogs
+        });
+    } catch (e) {
+        console.log(e);
+        res.status(500).send({ message: e.message });
+    }
+});
 

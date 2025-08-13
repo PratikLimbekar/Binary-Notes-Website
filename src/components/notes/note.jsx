@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import './note.css'
-import NoteEditor from './noteeditor';
 
 export function Note(props) {
+    
     return(
         <>
-        <div className='note'>
+        <div className='note' onClick={props.onOpen}>
             <div className='note-text'>
                 {props.text}
             </div>

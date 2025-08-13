@@ -1,28 +1,14 @@
 
-.convo {
-    min-width: inherit;
-    min-height: inherit;
-    background-color: #050505;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    overflow-y: scroll;
-    overflow-x: hidden;
-    text-overflow: ellipsis;
-    max-height: inherit;
-    gap: 40px;
-    padding: 20px;
-}
 
 .oneconvo {
     background-color: #101010;
-    padding: 20px;
-    min-height: 200px;
+    padding: 10px;
+    min-height: 30vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 5px;
     font-family: sans-serif;
 }
 
@@ -40,6 +26,7 @@
     /* background-color: green; */
     text-align: start;
     text-overflow: clip;
+    overflow: auto;
     /* background-color: #151515; */
     padding: 10px;
 }

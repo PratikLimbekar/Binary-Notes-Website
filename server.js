@@ -142,6 +142,26 @@ app.post('/send-ai-input', async (req, res) => {
     }
 });
 
+app.post('/ragdb/store', async (req, res) => {
+    try {
+        const { data } = req.body;
+        console.log(data);
+        const result = await fetch('http://127.0.0.1:8000/ragdb/store',
+            {
+                method: "post",
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ data })
+            }
+        );
+        await result.json();
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(500).send({ message: error.message });
+    }
+});
+
 //getting all chat logs from database
 app.get('/chat/store', async (req, res) => {
     try {

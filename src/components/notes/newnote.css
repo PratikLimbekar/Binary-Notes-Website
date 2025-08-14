@@ -40,3 +40,7 @@
         border: none;
     }
 }
+
+#rag-toggle:focus{
+    background-color: green;
+}
